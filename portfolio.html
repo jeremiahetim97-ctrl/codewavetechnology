@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio | Codewave Technology</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    * {margin:0; padding:0; box-sizing:border-box;}
+    body {
+      font-family:'Segoe UI',sans-serif;
+      background:#000;
+      color:#fff;
+      overflow-x:hidden;
+    }
+
+    /* Navbar */
+    nav {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:15px 50px;
+      background:rgba(0,0,0,0.8);
+      position:fixed;
+      top:0; left:0; right:0;
+      z-index:1000;
+    }
+    .logo {display:flex; align-items:center; gap:10px;}
+    .logo img {height:100px; width:auto; object-fit:contain;}
+    nav ul {list-style:none; display:flex; gap:30px;}
+    nav ul li a {text-decoration:none; color:white; font-weight:500; transition:0.3s;}
+    nav ul li a:hover {color:#ff0000;}
+
+    /* Hero */
+    .hero {
+      min-height:80vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      position:relative;
+      overflow:hidden;
+      padding-top:120px;
+      background:radial-gradient(circle at top left, rgba(255,0,0,0.15), rgba(0,0,0,1) 60%);
+    }
+    .hero::before {
+      content:"";
+      position:absolute;
+      top:0; left:0; width:100%; height:100%;
+      background:url('https://www.transparenttextures.com/patterns/circles.png') repeat;
+      opacity:0.05;
+      animation: moveBg 30s linear infinite;
+    }
+    @keyframes moveBg {from{background-position:0 0;}to{background-position:1000px 1000px;}}
+    .hero-content {position:relative; z-index:2; max-width:800px; padding:20px;}
+    .hero-content h1 {font-size:3rem; color:#ff0000; margin-bottom:20px;}
+    .hero-content p {font-size:1.2rem; color:#ddd; line-height:1.8; text-align:justify;}
+
+    /* Portfolio Section */
+    .portfolio {
+      padding:100px 10%;
+      max-width:1200px;
+      margin:auto;
+    }
+    .portfolio h2 {
+      text-align:center;
+      color:#ff0000;
+      font-size:2.5rem;
+      margin-bottom:50px;
+    }
+    .portfolio-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(500px,1fr));
+      gap:40px;
+    }
+    .portfolio-item {
+      position:relative;
+      border-radius:15px;
+      overflow:hidden;
+      background:#111;
+      transition:all 0.4s ease;
+    }
+    .portfolio-item img {
+      width:100%;
+      height:300px;
+      object-fit:cover;
+      transition:transform 0.4s ease;
+    }
+    .portfolio-item:hover img {transform:scale(1.1);}
+    .portfolio-info {
+      padding:25px;
+      text-align:justify;
+    }
+    .portfolio-info h3 {
+      color:#fff;
+      font-size:1.4rem;
+      margin-bottom:10px;
+    }
+    .portfolio-info p {color:#ccc; font-size:1rem; line-height:1.6;}
+    .portfolio-tag {
+      display:inline-block;
+      background:#ff0000;
+      color:#fff;
+      font-size:0.8rem;
+      padding:5px 12px;
+      border-radius:20px;
+      margin-bottom:10px;
+    }
+
+    /* CTA */
+    .cta {
+      text-align:center;
+      padding:80px 10%;
+      border-top:1px solid #111;
+    }
+    .cta h2 {color:#ff0000; font-size:2rem; margin-bottom:20px;}
+    .cta p {
+      color:#ddd;
+      max-width:800px;
+      margin:auto;
+      font-size:1.1rem;
+      line-height:1.8;
+      text-align:justify;
+    }
+    .cta a {
+      display:inline-block;
+      margin-top:30px;
+      background:#ff0000;
+      color:#fff;
+      padding:14px 40px;
+      border-radius:30px;
+      text-decoration:none;
+      font-weight:bold;
+      transition:0.3s;
+    }
+    .cta a:hover {background:#ff3333;}
+
+    /* Footer */
+    footer {
+      background:#0a0a0a;
+      padding:60px 10%;
+      color:#ccc;
+      text-align:justify;
+    }
+    .footer-container {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:30px;
+      margin-bottom:30px;
+    }
+    .footer-col h3 {color:#ff0000; margin-bottom:15px;}
+    .footer-col ul {list-style:none; padding:0;}
+    .footer-col ul li {margin-bottom:10px;}
+    .footer-col ul li a {color:#ccc; text-decoration:none;}
+    .footer-col ul li a:hover {color:#ff0000;}
+    .footer-social {
+      display:flex;
+      gap:15px;
+      margin-top:10px;
+    }
+    .footer-social a {
+      width:40px; height:40px;
+      border-radius:50%;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      font-size:18px;
+      color:#fff;
+      transition:0.3s;
+    }
+    .footer-social a:hover {transform:scale(1.1);}
+    .footer-social .whatsapp {background:#25D366;}
+    .footer-social .email {background:#EA4335;}
+    .footer-social .linkedin {background:#0077B5;}
+    .footer-bottom {
+      text-align:center;
+      border-top:1px solid #222;
+      padding-top:20px;
+      font-size:14px;
+      color:#aaa;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="logo">
+      <img src="codewavelogo.png" alt="Codewave Logo" />
+    </div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="portfolio.html">Portfolio</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Our Portfolio</h1>
+      <p>Explore a showcase of our most impactful projects — from responsive websites and mobile apps to successful digital campaigns. Each project reflects our dedication to quality, innovation, and client success.</p>
+    </div>
+  </section>
+
+  <!-- Portfolio Section -->
+  <section class="portfolio" id="portfolio">
+    <h2>Our Recent Projects</h2>
+    <div class="portfolio-grid">
+
+      <div class="portfolio-item">
+        <img src="project1.jpg" alt="Project 1">
+        <div class="portfolio-info">
+          <span class="portfolio-tag">Web Design</span>
+          <h3>Utobert Shortlet Website</h3>
+          <p>A responsive hospitality website designed for a premium shortlet brand in Abuja, featuring integrated booking and WhatsApp support for guest convenience.</p>
+        </div>
+      </div>
+
+      <div class="portfolio-item">
+        <img src="project2.jpg" alt="Project 2">
+        <div class="portfolio-info">
+          <span class="portfolio-tag">E-Commerce</span>
+          <h3>Coolio Hotel & Suites</h3>
+          <p>A professional hotel website with a user-friendly interface and real-time reservation system built to drive engagement and online bookings.</p>
+        </div>
+      </div>
+
+      <div class="portfolio-item">
+        <img src="project3.jpg" alt="Project 3">
+        <div class="portfolio-info">
+          <span class="portfolio-tag">App Design</span>
+          <h3>Codewave Client Portal</h3>
+          <p>A custom mobile app built for easy project management, feedback, and live support between clients and our development team.</p>
+        </div>
+      </div>
+
+      <div class="portfolio-item">
+        <img src="project4.jpg" alt="Project 4">
+        <div class="portfolio-info">
+          <span class="portfolio-tag">Digital Marketing</span>
+          <h3>Brand Awareness Campaign</h3>
+          <p>Data-driven ad campaign that boosted client visibility by 300% across Instagram and Google Ads through targeted audience segmentation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <h2>Let's Build Something Great Together</h2>
+    <p>Ready to start your next project with Codewave Technology? We’ll help you craft a digital solution that meets your goals and sets your brand apart.</p>
+    <a href="mailto:jeremiahetim.97@gmail.com">Get in Touch</a>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-col">
+        <h3>About Codewave</h3>
+        <p>Codewave Technology transforms ideas into digital reality through innovative web design, app development, and marketing solutions that empower businesses.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Contact</h3>
+        <p>Email: jeremiahetim.97@gmail.com<br>WhatsApp: +2348012345678</p>
+        <div class="footer-social">
+          <a href="https://wa.me/2348012345678" target="_blank" class="whatsapp"><i class="fab fa-whatsapp"></i></a>
+          <a href="mailto:jeremiahetim.97@gmail.com" class="email"><i class="fas fa-envelope"></i></a>
+          <a href="https://linkedin.com/in/jeremiahetim" target="_blank" class="linkedin"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">&copy; 2025 Codewave Technology. All rights reserved.</div>
+  </footer>
+
+</body>
+</html>

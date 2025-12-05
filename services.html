@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Services | Codewave Technology</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    * {margin:0; padding:0; box-sizing:border-box;}
+    body {
+      font-family:'Segoe UI',sans-serif;
+      background:#000;
+      color:#fff;
+      overflow-x:hidden;
+    }
+
+    /* Navbar */
+    nav {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:15px 50px;
+      background:rgba(0,0,0,0.8);
+      position:fixed;
+      top:0; left:0; right:0;
+      z-index:1000;
+    }
+    .logo {display:flex; align-items:center; gap:10px;}
+    .logo img {height:100px; width:auto; object-fit:contain;}
+    nav ul {list-style:none; display:flex; gap:30px;}
+    nav ul li a {text-decoration:none; color:white; font-weight:500; transition:0.3s;}
+    nav ul li a:hover {color:#ff0000;}
+
+    /* Hero */
+    .hero {
+      min-height:80vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      position:relative;
+      overflow:hidden;
+      padding-top:120px;
+      background:radial-gradient(circle at top left, rgba(255,0,0,0.15), rgba(0,0,0,1) 60%);
+    }
+
+    /* Animated background overlay */
+    .hero::before {
+      content:"";
+      position:absolute;
+      top:0; left:0; width:100%; height:100%;
+      background:url('https://www.transparenttextures.com/patterns/circles.png') repeat;
+      opacity:0.05;
+      animation: moveBg 30s linear infinite;
+    }
+    @keyframes moveBg {
+      from {background-position:0 0;}
+      to {background-position:1000px 1000px;}
+    }
+
+    .hero-content {
+      position:relative;
+      z-index:2;
+      max-width:800px;
+      padding:20px;
+      animation: fadeUp 1.5s ease-in-out;
+    }
+    .hero-content h1 {
+      font-size:3rem;
+      color:#ff0000;
+      margin-bottom:20px;
+      letter-spacing:1px;
+    }
+    .hero-content p {
+      font-size:1.2rem;
+      color:#ddd;
+      line-height:1.8;
+      text-align:justify;
+      margin-bottom:40px;
+    }
+
+    /* Hero stats */
+    .hero-stats {
+      display:flex;
+      justify-content:center;
+      flex-wrap:wrap;
+      gap:40px;
+    }
+    .hero-stats div {
+      text-align:center;
+    }
+    .hero-stats h2 {
+      color:#ff0000;
+      font-size:36px;
+      margin-bottom:10px;
+    }
+    .hero-stats p {
+      color:#ccc;
+      font-size:16px;
+    }
+
+    @keyframes fadeUp {
+      from {opacity:0; transform:translateY(20px);}
+      to {opacity:1; transform:translateY(0);}
+    }
+
+    /* Services Intro */
+    .services-intro {
+      text-align:center;
+      padding:80px 10%;
+      max-width:1200px;
+      margin:auto;
+    }
+    .services-intro h2 {
+      color:#ff0000;
+      font-size:2.5rem;
+      margin-bottom:20px;
+    }
+    .services-intro p {
+      line-height:1.8;
+      font-size:1.1rem;
+      color:#ddd;
+      text-align:justify;
+    }
+
+    /* Service Cards - Two Columns */
+    .service-cards {
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(350px, 1fr));
+      gap:40px;
+      padding:60px 10%;
+      max-width:1200px;
+      margin:auto;
+    }
+    .service-card {
+      background:rgba(20,20,20,0.6);
+      border:1px solid rgba(255,0,0,0.2);
+      border-radius:15px;
+      padding:30px;
+      box-shadow:0 0 20px rgba(255,0,0,0.08);
+      transition:all 0.3s ease;
+      text-align:justify;
+    }
+    .service-card:hover {
+      background:rgba(25,25,25,0.9);
+      box-shadow:0 0 25px rgba(255,0,0,0.3);
+      transform:translateY(-5px);
+    }
+    .service-card i {
+      font-size:35px;
+      color:#ff0000;
+      margin-bottom:10px;
+      display:block;
+      text-align:center;
+    }
+    .service-card h3 {
+      color:#fff;
+      margin-bottom:10px;
+      font-size:1.5rem;
+      text-align:center;
+    }
+    .service-card p {
+      color:#ccc;
+      line-height:1.7;
+      font-size:1rem;
+    }
+
+    /* CTA */
+    .cta {
+      text-align:center;
+      padding:80px 10%;
+      border-top:1px solid #111;
+    }
+    .cta h2 {
+      color:#ff0000;
+      font-size:2rem;
+      margin-bottom:20px;
+    }
+    .cta p {
+      color:#ddd;
+      max-width:800px;
+      margin:auto;
+      font-size:1.1rem;
+      line-height:1.8;
+      text-align:justify;
+    }
+    .cta a {
+      display:inline-block;
+      margin-top:30px;
+      background:#ff0000;
+      color:#fff;
+      padding:14px 40px;
+      border-radius:30px;
+      text-decoration:none;
+      font-weight:bold;
+      transition:0.3s;
+    }
+    .cta a:hover {background:#ff3333;}
+
+    /* Footer */
+    footer {
+      background:#0a0a0a;
+      padding:60px 10%;
+      color:#ccc;
+      text-align:justify;
+    }
+    .footer-container {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:30px;
+      margin-bottom:30px;
+    }
+    .footer-col h3 {color:#ff0000; margin-bottom:15px;}
+    .footer-col ul {list-style:none; padding:0;}
+    .footer-col ul li {margin-bottom:10px;}
+    .footer-col ul li a {color:#ccc; text-decoration:none;}
+    .footer-col ul li a:hover {color:#ff0000;}
+
+    .footer-social {
+      display:flex;
+      gap:15px;
+      margin-top:10px;
+    }
+    .footer-social a {
+      width:40px; height:40px;
+      border-radius:50%;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      font-size:18px;
+      color:#fff;
+      transition:0.3s;
+    }
+    .footer-social a:hover {transform:scale(1.1);}
+    .footer-social .whatsapp {background:#25D366;}
+    .footer-social .email {background:#EA4335;}
+    .footer-social .linkedin {background:#0077B5;}
+
+    .footer-bottom {
+      text-align:center;
+      border-top:1px solid #222;
+      padding-top:20px;
+      font-size:14px;
+      color:#aaa;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="logo">
+      <img src="codewavelogo.png" alt="Codewave Logo" />
+    </div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="portfolio.html">Portfolio</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero with Tech-Themed Background -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Our Professional Services</h1>
+      <p>At <strong>Codewave Technology</strong>, we specialize in crafting innovative digital experiences that blend creativity, strategy, and technology. Discover our range of solutions designed to help businesses grow, engage, and thrive in the modern digital world.</p>
+      <div class="hero-stats">
+        <div>
+          <h2>50+</h2>
+          <p>Websites Delivered</p>
+        </div>
+        <div>
+          <h2>100%</h2>
+          <p>Client Satisfaction</p>
+        </div>
+        <div>
+          <h2>24/7</h2>
+          <p>Dedicated Support</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Intro -->
+  <section class="services-intro">
+    <h2>Delivering Digital Excellence</h2>
+    <p>At <strong>Codewave Technology</strong>, we provide a complete suite of digital solutions designed to empower businesses in today’s fast-paced online world. Our expertise spans across web development, app creation, and marketing strategies that turn your ideas into measurable results. We don’t just build — we craft digital experiences that inspire growth and innovation.</p>
+  </section>
+
+  <!-- Services -->
+  <section class="service-cards" id="services">
+    <div class="service-card">
+      <i class="fas fa-laptop-code"></i>
+      <h3>Website Design & Development</h3>
+      <p>We build responsive, SEO-friendly, and high-performing websites tailored to your goals. Whether it’s an e-commerce store, a corporate site, or a personal portfolio — we ensure your online presence is professional and powerful.</p>
+    </div>
+
+    <div class="service-card">
+      <i class="fas fa-mobile-alt"></i>
+      <h3>Mobile App Development</h3>
+      <p>Transform your business idea into a feature-rich mobile app. Our apps are optimized for speed, performance, and usability — delivering seamless user experiences across Android and iOS platforms.</p>
+    </div>
+
+    <div class="service-card">
+      <i class="fas fa-bullhorn"></i>
+      <h3>Digital Marketing</h3>
+      <p>From social media campaigns to Google Ads, our data-driven marketing strategies boost visibility and increase your brand’s reach, helping you connect meaningfully with your audience.</p>
+    </div>
+
+    <div class="service-card">
+      <i class="fas fa-paint-brush"></i>
+      <h3>UI/UX & Branding</h3>
+      <p>We create visually compelling brand designs and intuitive interfaces that reflect your identity and deliver an unforgettable user journey. Stand out with designs that speak for your brand.</p>
+    </div>
+
+    <div class="service-card">
+      <i class="fas fa-tools"></i>
+      <h3>Maintenance & Support</h3>
+      <p>We offer ongoing website and app maintenance, security updates, and performance monitoring — ensuring your digital platforms stay smooth, reliable, and up-to-date.</p>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <h2>Ready to Elevate Your Business?</h2>
+    <p>Let’s collaborate to bring your vision to life. Whether you need a new website, mobile app, or complete digital transformation, Codewave Technology is your trusted partner for innovation and growth.</p>
+    <a href="mailto:jeremiahetim.97@gmail.com">Get Started</a>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-col">
+        <h3>About Codewave</h3>
+        <p>Codewave Technology transforms ideas into digital reality through innovative web design, app development, and marketing solutions that empower businesses.</p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Contact</h3>
+        <p>Email: jeremiahetim.97@gmail.com<br>WhatsApp: +2348012345678</p>
+        <div class="footer-social">
+          <a href="https://wa.me/2348012345678" target="_blank" class="whatsapp"><i class="fab fa-whatsapp"></i></a>
+          <a href="mailto:jeremiahetim.97@gmail.com" class="email"><i class="fas fa-envelope"></i></a>
+          <a href="https://linkedin.com/in/jeremiahetim" target="_blank" class="linkedin"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      &copy; 2025 Codewave Technology. All rights reserved.
+    </div>
+  </footer>
+
+</body>
+</html>
